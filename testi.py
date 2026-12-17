@@ -4,6 +4,7 @@ Testi strādā atsevišķā pagaidu shēmā un beigās to izdzēš,
 tāpēc īstie pieraksti netiek mainīti.
 """
 import asyncio
+import os
 import unittest
 import uuid
 from datetime import time, timedelta
@@ -40,7 +41,10 @@ def diena_pec(dienas):
 
 class Testi(unittest.TestCase):
     def setUp(self):
+        os.environ["FRIZIERU_PAROLE"] = "testa-parole"
         self.c = app.test_client()
+        self.frizieris = app.test_client()
+        self.frizieris.post("/frizieriem", data={"parole": "testa-parole"})
         self.anna = next(m for m in dati.meistari() if m["vards"] == "Anna")
         self.griesana = dati.pakalpojumi("sieviešu")[0]  # 60 min
 
@@ -71,7 +75,7 @@ class Testi(unittest.TestCase):
         self.assertEqual(self.c.get("/nav-tadas").status_code, 404)
 
     def test_meklesana(self):
-        lapa = self.c.get("/?meklet=ILZE").get_data(as_text=True)
+        lapa = self.frizieris.get("/?meklet=ILZE").get_data(as_text=True)
         self.assertIn("Ilze", lapa)
         self.assertNotIn("Laura", lapa)
         self.assertIn("Nav atrasts", self.c.get("/?meklet=xyz").get_data(as_text=True))
@@ -128,9 +132,11 @@ class Testi(unittest.TestCase):
         d = diena_pec(33)
         adrese = self.pieteikt(datums=d.isoformat()).location.split("?")[0]
         self.assertNotIn(time(10), dati.brivie_laiki(self.anna, d, 60))
-        self.assertEqual(self.c.post(adrese + "/atcelt").status_code, 302)
+        self.assertEqual(self.c.post(adrese + "/atcelt").status_code, 403)
+        self.assertNotIn(time(10), dati.brivie_laiki(self.anna, d, 60))
+        self.assertEqual(self.frizieris.post(adrese + "/atcelt").status_code, 302)
         self.assertIn(time(10), dati.brivie_laiki(self.anna, d, 60))
-        self.assertEqual(self.c.post(adrese + "/atcelt").status_code, 400)
+        self.assertEqual(self.frizieris.post(adrese + "/atcelt").status_code, 400)
 
     def test_brivie_laiki_darba_laika(self):
         laiki = dati.brivie_laiki(self.anna, diena_pec(40), 60)
@@ -144,7 +150,30 @@ class Testi(unittest.TestCase):
 
     def test_vards_nav_html(self):
         atb = self.pieteikt(datums=diena_pec(38).isoformat(), klients="<b>Anna</b>")
-        self.assertIn("&lt;b&gt;", self.c.get(atb.location).get_data(as_text=True))
+        self.assertIn("&lt;b&gt;", self.frizieris.get(atb.location).get_data(as_text=True))
+
+    # ---------- Klientu vārdi un parole ----------
+
+    def test_klientu_vardus_redz_tikai_frizieris(self):
+        atb = self.pieteikt(datums=diena_pec(48).isoformat(), klients="Slepenais")
+        for adrese in ("/", atb.location):
+            self.assertNotIn("Slepenais", self.c.get(adrese).get_data(as_text=True))
+            self.assertIn("Slepenais", self.frizieris.get(adrese).get_data(as_text=True))
+        # Arī meklēšana neatklāj, ka tāds klients ir.
+        self.assertIn("Nav atrasts", self.c.get("/?meklet=Slepenais").get_data(as_text=True))
+
+    def test_pieslegsanas(self):
+        atb = self.c.post("/frizieriem", data={"parole": "nepareiza"})
+        self.assertEqual(atb.status_code, 401)
+        self.assertNotIn("Ilze", self.c.get("/").get_data(as_text=True))
+        self.assertIn("Ilze", self.frizieris.get("/").get_data(as_text=True))
+        self.frizieris.post("/iziet")
+        self.assertNotIn("Ilze", self.frizieris.get("/").get_data(as_text=True))
+
+    def test_bez_iestatitas_paroles_pieslegties_nevar(self):
+        os.environ["FRIZIERU_PAROLE"] = ""
+        self.assertEqual(self.c.post("/frizieriem", data={"parole": ""}).status_code, 503)
+        self.assertNotIn("Ilze", self.c.get("/").get_data(as_text=True))
 
     # ---------- MCP rīki ----------
 

@@ -1,0 +1,15 @@
+{% extends "pamats.html" %}
+{% block nosaukums %}Frizieriem{% endblock %}
+{% block saturs %}
+<h1>Frizieriem</h1>
+
+{% if kluda %}<p class="zinojums kluda" role="alert">{{ kluda }}</p>{% endif %}
+
+<form class="karte" method="post">
+  <p>Ar paroli redzami klientu vārdi un pierakstus var atcelt.</p>
+  <label>Parole
+    <input type="password" name="parole" required autocomplete="current-password">
+  </label>
+  <button>Pieslēgties</button>
+</form>
+{% endblock %}

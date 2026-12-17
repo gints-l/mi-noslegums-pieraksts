@@ -139,28 +139,38 @@ PIERAKSTA_SQL = """
 """
 
 
-def pierakstu_saraksts(diena=None, meistara_id=None, meklet=""):
-    """Pieraksti izvēlētajā dienā vai, ja diena nav dota, no šodienas uz priekšu."""
+def _bez_klienta(p):
+    return {**p, "klients": None}
+
+
+def pierakstu_saraksts(diena=None, meistara_id=None, meklet="", ar_klientiem=False):
+    """Pieraksti izvēlētajā dienā vai, ja diena nav dota, no šodienas uz priekšu.
+
+    Klientu vārdus atdod un pēc tiem meklē tikai tad, ja ar_klientiem=True.
+    """
     no = diena or tagad().date()
     lidz = diena + timedelta(days=1) if diena else None
     with savienojums() as db:
-        return db.execute(
+        rindas = db.execute(
             PIERAKSTA_SQL + """
             WHERE p.sakums >= %(no)s
               AND (%(lidz)s::date IS NULL OR p.sakums < %(lidz)s::date)
               AND (%(meistars)s::int IS NULL OR p.meistara_id = %(meistars)s::int)
-              AND (strpos(lower(p.klients), lower(%(meklet)s)) > 0
+              AND ((%(ar_klientiem)s AND strpos(lower(p.klients), lower(%(meklet)s)) > 0)
                    OR strpos(lower(pk.nosaukums), lower(%(meklet)s)) > 0)
             ORDER BY p.sakums, m.vards
             """,
-            {"no": no, "lidz": lidz, "meistars": meistara_id, "meklet": meklet.strip()},
+            {"no": no, "lidz": lidz, "meistars": meistara_id, "meklet": meklet.strip(),
+             "ar_klientiem": ar_klientiem},
         ).fetchall()
+    return rindas if ar_klientiem else [_bez_klienta(p) for p in rindas]
 
 
-def pieraksts(pieraksta_id):
-    """Viens pieraksts vai None, ja tāda nav."""
+def pieraksts(pieraksta_id, ar_klientu=False):
+    """Viens pieraksts vai None, ja tāda nav. Klienta vārdu atdod tikai tad, ja ar_klientu=True."""
     with savienojums() as db:
-        return db.execute(PIERAKSTA_SQL + " WHERE p.id = %s", (pieraksta_id,)).fetchone()
+        p = db.execute(PIERAKSTA_SQL + " WHERE p.id = %s", (pieraksta_id,)).fetchone()
+    return p if p is None or ar_klientu else _bez_klienta(p)
 
 
 def dienas_noslodze(diena):

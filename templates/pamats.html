@@ -13,6 +13,11 @@
     <nav>
       <a href="{{ url_for('saraksts') }}">Pieraksti</a>
       <a href="{{ url_for('pakalpojumi') }}">Pakalpojumi</a>
+      {% if frizieris %}
+      <form method="post" action="{{ url_for('iziet') }}"><button class="saite">Iziet</button></form>
+      {% else %}
+      <a href="{{ url_for('pieslegties') }}">Frizieriem</a>
+      {% endif %}
       <a class="poga" href="{{ url_for('pieteikties') }}">Pieteikties</a>
     </nav>
   </header>

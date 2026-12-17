@@ -8,7 +8,7 @@
 
 <section class="karte">
   <dl>
-    <dt>Klients</dt><dd>{{ p.klients }}</dd>
+    {% if frizieris %}<dt>Klients</dt><dd>{{ p.klients }}</dd>{% endif %}
     <dt>Pakalpojums</dt><dd>{{ p.pakalpojums }}</dd>
     <dt>Meistars</dt><dd>{{ p.meistars }}</dd>
     <dt>Diena</dt><dd>{{ p.sakums|diena }}</dd>
@@ -16,6 +16,7 @@
     <dt>Cena</dt><dd>{{ p.cena_centi|eur }}</dd>
     <dt>Statuss</dt><dd>{{ p.statuss }}</dd>
   </dl>
+  {% if not frizieris and p.statuss == 'aktīvs' %}<p class="piezime">Lai pierakstu atceltu, sazinies ar frizētavu.</p>{% endif %}
   {% if var_atcelt %}
   <form method="post" action="{{ url_for('atcelt', pieraksta_id=p.id) }}">
     <button class="bistama">Atcelt pierakstu</button>

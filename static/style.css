@@ -86,6 +86,10 @@ button:hover, .poga:hover { background: var(--akcents-tumss); }
 button.bistama { color: var(--kluda); background: #fff; border: 1px solid var(--kluda); }
 button.bistama:hover { color: #fff; background: var(--kluda); }
 
+nav form { margin: 0; }
+button.saite { padding: 0; font-weight: 400; color: var(--akcents); background: none; text-decoration: underline; }
+button.saite:hover { color: var(--akcents-tumss); background: none; }
+
 :focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
 
 .atlase {

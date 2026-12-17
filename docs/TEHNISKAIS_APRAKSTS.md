@@ -113,26 +113,32 @@ un esošos datus nemaina.
 
 1. Kods atrodas GitHub zarā `main`. Pēc katra `git push` Render publicē jauno versiju.
 2. Render izpilda `pip install -r requirements.txt` un palaiž `python serveris.py`.
-3. Datubāzes adrese ir Render vides mainīgajā `DATABASE_URL`.
+3. Datubāzes adrese ir Render vides mainīgajā `DATABASE_URL`, frizieru parole – mainīgajā `FRIZIERU_PAROLE`.
 4. Render un Neon darbojas Frankfurtē, lai vaicājumi būtu ātri.
 
 ## Drošība
 
-- Datubāzes adrese ar paroli ir tikai failā `.env` un Render iestatījumos. Failu `.env` Git neņem vērā (`.gitignore`).
+- Klientu vārdus redz un pierakstus atceļ tikai frizieris, kas pieslēdzies ar paroli.
+  Pārējiem serveris vārdus nemaz nenosūta, un meklēšana pēc vārda nedarbojas.
+- Pēc pieslēgšanās pārlūks saņem parakstītu sīkdatni. Atslēga katrā palaišanas reizē ir jauna,
+  tāpēc pēc servera pārstartēšanas jāpieslēdzas vēlreiz.
+- Datubāzes adrese un frizieru parole ir tikai failā `.env` un Render iestatījumos. Failu `.env` Git neņem vērā (`.gitignore`).
 - Lietotāja ievadi SQL vaicājumos nodod kā parametrus, nevis pievieno vaicājuma tekstam.
 - Lapā ievadīto tekstu rāda kā tekstu, nevis izpilda kā HTML.
 - MCP rīki datus tikai lasa, tāpēc Claude tos nevar mainīt vai izdzēst.
 
 ## Testi
 
-`testi.py` satur 18 testus: lapas, ievades pārbaudi, dubultu rezervāciju, atcelšanu un MCP rīkus.
+`testi.py` satur 21 testu: lapas, ievades pārbaudi, dubultu rezervāciju, atcelšanu, klientu vārdu aizsardzību un MCP rīkus.
 Testi strādā pagaidu shēmā un īstos datus nemaina.
 
 MCP servera pārbaudes attēli ir mapē [ekranuznemumi](ekranuznemumi).
 
 ## Ierobežojumi
 
-- Kontu nav: pierakstu izveidot, redzēt un atcelt var jebkurš, kam ir lapas adrese. Tāpēc jāraksta izdomāti vārdi.
+- Visiem frizieriem ir viena kopīga parole, tāpēc nevar redzēt, kurš no viņiem pierakstu atcēla.
+- Nepareizu paroles mēģinājumu skaits nav ierobežots, tāpēc parolei jābūt garai un nejaušai.
+- Pieteikties var jebkurš bez konta, un klients pats savu pierakstu atcelt nevar.
 - Bezmaksas serveris aizmieg pēc 15 minūtēm bez apmeklējumiem un mostas apmēram minūti.
 - Visiem meistariem brīva ir tikai svētdiena. Svētku dienas, atvaļinājumi un pārtraukumi nav paredzēti.
 - Meistarus, pakalpojumus un cenas lapā mainīt nevar, tikai datubāzē.

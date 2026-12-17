@@ -1,18 +1,71 @@
 """Frizētavas pierakstu lapa. Saņem pieprasījumu, paņem datus no dati.py un parāda lapu."""
+import hmac
+import os
+import secrets
 from datetime import timedelta
 
 import psycopg
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, render_template, request, session, url_for
 
 import dati
 import formats
 
 app = Flask(__name__)
+# Ar šo atslēgu paraksta sīkdatni, lai pieslēgšanos nevarētu viltot.
+# Tā katru reizi ir jauna, tāpēc pēc servera pārstartēšanas jāpieslēdzas vēlreiz.
+app.secret_key = secrets.token_bytes(32)
+app.config.update(
+    SESSION_COOKIE_SAMESITE="Lax",             # cita lapa nevar atcelt pierakstu friziera vietā
+    SESSION_COOKIE_SECURE="RENDER" in os.environ,  # internetā sīkdatni sūta tikai pa https
+)
 
 # Lapās lieto šādi: {{ p.cena_centi|eur }}
 app.add_template_filter(formats.eur, "eur")
 app.add_template_filter(formats.diena_vardiem, "diena")
 app.add_template_filter(formats.laiks, "laiks")
+
+
+# ---------- Frizieru pieslēgšanās ----------
+
+def ir_frizieris():
+    return session.get("frizieris") is True
+
+
+@app.context_processor
+def lapam_kopigais():
+    return {"frizieris": ir_frizieris()}
+
+
+@app.after_request
+def neglabat_vardus(atbilde):
+    """Pārlūks nedrīkst glabāt lapas, kurās redzami klientu vārdi."""
+    if ir_frizieris():
+        atbilde.headers["Cache-Control"] = "no-store"
+    return atbilde
+
+
+@app.get("/frizieriem")
+def pieslegties():
+    return render_template("pieslegties.html")
+
+
+@app.post("/frizieriem")
+def parbaudit_paroli():
+    pareiza = os.environ.get("FRIZIERU_PAROLE", "").strip()
+    if not pareiza:
+        return render_template("pieslegties.html", kluda="Pieslēgšanās nav iestatīta."), 503
+    ievadita = request.form.get("parole", "").strip()
+    # compare_digest salīdzina vienmēr vienādi ilgi, tāpēc paroli nevar uzminēt pēc atbildes laika.
+    if not hmac.compare_digest(ievadita.encode(), pareiza.encode()):
+        return render_template("pieslegties.html", kluda="Parole nav pareiza."), 401
+    session["frizieris"] = True
+    return redirect(url_for("saraksts"))
+
+
+@app.post("/iziet")
+def iziet():
+    session.clear()
+    return redirect(url_for("saraksts"))
 
 
 # ---------- Skati ----------
@@ -33,7 +86,7 @@ def saraksts():
     return render_template(
         "saraksts.html",
         meistari=meistari, kluda=kluda, diena=diena, meistars=meistars, meklet=meklet,
-        pieraksti=[] if kluda else dati.pierakstu_saraksts(diena, meistars, meklet),
+        pieraksti=[] if kluda else dati.pierakstu_saraksts(diena, meistars, meklet, ir_frizieris()),
         noslodze=dati.dienas_noslodze(diena) if diena else None,
     ), 400 if kluda else 200
 
@@ -49,17 +102,19 @@ def viens_pieraksts(pieraksta_id):
 
 
 def radit_pierakstu(pieraksta_id, kluda=None):
-    p = dati.pieraksts(pieraksta_id)
+    p = dati.pieraksts(pieraksta_id, ir_frizieris())
     if p is None:
         return render_template("kluda.html", teksts="Šāds pieraksts nav atrasts."), 404
     return render_template(
         "pieraksts.html", p=p, kluda=kluda, jauns="jauns" in request.args,
-        var_atcelt=p["statuss"] == "aktīvs" and p["sakums"] > dati.tagad(),
+        var_atcelt=ir_frizieris() and p["statuss"] == "aktīvs" and p["sakums"] > dati.tagad(),
     ), 400 if kluda else 200
 
 
 @app.post("/pieraksts/<int:pieraksta_id>/atcelt")
 def atcelt(pieraksta_id):
+    if not ir_frizieris():
+        return render_template("kluda.html", teksts="Pierakstu var atcelt tikai frizieris."), 403
     try:
         dati.atcelt_pierakstu(pieraksta_id)
     except dati.DatuKluda as e:

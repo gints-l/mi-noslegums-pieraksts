@@ -2,10 +2,10 @@
 
 Lapa: https://frizetava-pieraksti.onrender.com
 
-Lapa strādā datorā un telefonā. Konts nav vajadzīgs.
+Lapa strādā datorā un telefonā. Lai pieteiktos, konts nav vajadzīgs.
 Ja lapu kādu laiku neviens nav lietojis, pirmā atvēršana var ilgt apmēram minūti.
 
-> Šis ir mācību darbs, un lapu var atvērt jebkurš. Raksti tikai izdomātus vārdus.
+> Klientu vārdus redz tikai frizieri. Tomēr šis ir mācību darbs, tāpēc raksti tikai izdomātus vārdus.
 
 ## Pieteikties pie meistara
 
@@ -23,16 +23,21 @@ Pieteikties var no šodienas līdz 60 dienām uz priekšu. Svētdienās frizēta
 ## Atrast pierakstu
 
 1. Nospied **Pieraksti**. Redzami visi pieraksti no šodienas uz priekšu.
-2. Ja vajag, izvēlies datumu vai meistaru vai ieraksti klienta vārdu vai pakalpojumu.
+2. Ja vajag, izvēlies datumu vai meistaru vai ieraksti pakalpojumu.
 3. Nospied **Atlasīt**. Lai atkal redzētu visus, nospied **Notīrīt**.
 4. Nospied uz pieraksta, lai redzētu visu informāciju.
 
 Ja izvēlēts datums, virs saraksta redzams, cik noslogots tajā dienā ir katrs meistars.
 
-## Atcelt pierakstu
+Klientu vārdi sarakstā nav redzami.
+Ja vēlies savu pierakstu atcelt, sazinies ar frizētavu.
 
-1. Atrodi un atver pierakstu.
-2. Nospied **Atcelt pierakstu**. Pieraksts tiek atcelts uzreiz, bez papildu jautājuma.
+## Frizieriem: klientu vārdi un atcelšana
+
+1. Nospied **Frizieriem**, ieraksti paroli un nospied **Pieslēgties**.
+2. Tagad pierakstos redzami klientu vārdi, un pēc tiem var arī meklēt.
+3. Lai pierakstu atceltu, atver to un nospied **Atcelt pierakstu**. Tas notiek uzreiz, bez papildu jautājuma.
+4. Kad darbs pabeigts, nospied **Iziet**.
 
 Laiks atkal ir brīvs citiem. Atceltu pierakstu atjaunot nevar, bet var pieteikties no jauna.
 Ja pieraksta laiks jau ir sācies, to atcelt nevar.
@@ -60,7 +65,7 @@ Bezmaksas kontā var pievienot vienu pielāgotu savienotāju.
 - Cik maksā matu krāsošana, un kurš to dara?
 - Cik pierakstu ir 21.12.2026., un kurš meistars ir visnoslogotākais?
 
-Claude datus tikai nolasa. Pieteikties vai atcelt pierakstu var tikai lapā.
+Claude datus tikai nolasa. Klientu vārdus tas neredz. Pieteikties var tikai lapā.
 
 ## Ja kaut kas neizdodas
 
@@ -72,6 +77,8 @@ Claude datus tikai nolasa. Pieteikties vai atcelt pierakstu var tikai lapā.
 | „Svētdienās frizētava ir slēgta” | Izvēlies citu dienu |
 | „… neveic pakalpojumu …” | Izvēlies kādu no paziņojumā minētajiem meistariem |
 | „Vārdam jābūt no 2 līdz 40 rakstzīmēm garam” | Ieraksti garāku vai īsāku vārdu |
+| „Parole nav pareiza” | Pārbaudi paroli un mēģini vēlreiz |
+| Frizierim pēkšņi vairs nav redzami klientu vārdi | Serveris ir pārstartējies. Pieslēdzies vēlreiz |
 | „Datubāze šobrīd neatbild” | Pēc brīža mēģini vēlreiz |
 | Claude nevar sasniegt savienotāju | Atver lapu pārlūkā, pagaidi, līdz tā ielādējas, un jautā vēlreiz |
 | Claude atbild, neizmantojot frizētavas datus | Pārbaudi, vai savienotājs sarunā ir ieslēgts, un jautājumā piemini frizētavu |

@@ -20,7 +20,7 @@ Vajadzīgs Python 3.11 vai jaunāks un PostgreSQL datubāze, piemēram, bezmaksa
    .venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
 
-2. Nokopē `.env.example` ar nosaukumu `.env` un ieraksti tajā savu datubāzes adresi:
+2. Nokopē `.env.example` ar nosaukumu `.env` un ieraksti tajā savu datubāzes adresi un frizieru paroli:
 
    ```powershell
    Copy-Item .env.example .env
@@ -47,6 +47,7 @@ Vajadzīgs Python 3.11 vai jaunāks un PostgreSQL datubāze, piemēram, bezmaksa
 | Build Command | `pip install -r requirements.txt` |
 | Start Command | `python serveris.py` |
 | Environment Variable | `DATABASE_URL` = datubāzes adrese |
+| Environment Variable | `FRIZIERU_PAROLE` = parole, ar kuru redz klientu vārdus |
 
 Bezmaksas serveris aizmieg pēc 15 minūtēm bez apmeklējumiem un mostas apmēram minūti.
 Dati glabājas Neon, tāpēc pēc pārstartēšanas tie nepazūd.

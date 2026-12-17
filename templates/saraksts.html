@@ -12,7 +12,7 @@
       {% endfor %}
     </select>
   </label>
-  <label>Klients vai pakalpojums <input type="search" name="meklet" value="{{ meklet }}" maxlength="60"></label>
+  <label>{{ 'Klients vai pakalpojums' if frizieris else 'Pakalpojums' }} <input type="search" name="meklet" value="{{ meklet }}" maxlength="60"></label>
   <button>Atlasīt</button>
   <a href="{{ url_for('saraksts') }}">Notīrīt</a>
 </form>
@@ -45,7 +45,7 @@
   <li>
     <a href="{{ url_for('viens_pieraksts', pieraksta_id=p.id) }}" class="{{ 'atcelts' if p.statuss == 'atcelts' }}">
       <span class="laiks">{{ p.sakums|laiks }}–{{ p.beigas|laiks }}</span>
-      <span class="kas"><strong>{{ p.pakalpojums }}</strong><br>Klients: {{ p.klients }}, meistars: {{ p.meistars }}</span>
+      <span class="kas"><strong>{{ p.pakalpojums }}</strong><br>{% if frizieris %}Klients: {{ p.klients }}, meistars: {{ p.meistars }}{% else %}Meistars: {{ p.meistars }}{% endif %}</span>
       {% if p.statuss == 'atcelts' %}<span class="birka">atcelts</span>{% endif %}
     </a>
   </li>

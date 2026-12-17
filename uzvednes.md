@@ -47,6 +47,11 @@ Aģents izveidoja trīs rīkus pēc T1 tabulas. Savienotāju Claude pievienoju u
 
 **Rezultāts:** tehniskais apraksts un lietotāja pamācība mapē `docs`.
 
+**Uzvedne:** „ja lapa ir publiska un taja var redzet klientu vārdus, manuprāt tas nav pareizi. klientu vārdus
+vajadzētu redzet tikai pašiem frizieriem, ielogojoties ar paroli. pierakstu lapā klientu vārdiem nevajag būt.”
+
+**Rezultāts:** izlabota 5. kļūda (skat. zemāk).
+
 ## MI kļūdas
 
 | Nr. | Kas bija nepareizi | Kā pamanīja | Kā izlaboja |
@@ -55,3 +60,4 @@ Aģents izveidoja trīs rīkus pēc T1 tabulas. Savienotāju Claude pievienoju u
 | 2 | Sarakstā bija nepareiza latviešu valoda: „Laura pie meistara Anna” | Aģents apskatīja lapas ekrānattēlu | Teksts mainīts uz „Klients: Laura, meistars: Anna” |
 | 3 | Vīriešu matu griešanu varēja pieteikt pie Annas vai Elīnas, kas to nedara | Pats izmēģināju lapu un izveidoju šādu pierakstu | Jauna tabula `meistaru_pakalpojumi`, pārbaude serverī, meistaru atlase formā un divi testi |
 | 4 | iPhone Safari datuma lauks bīdījās virsū laukam „Meistars” | Pats atvēru publicēto lapu telefonā (aģents bija pārbaudījis tikai ar Edge) | CSS: atļauts mazāks lauka platums, telefonā datums ir savā rindā |
+| 5 | Publiskajā lapā jebkurš redzēja klientu vārdus un varēja atcelt svešu pierakstu | Pats, pārdomājot datu drošību | Frizieru parole: vārdus un atcelšanu serveris atļauj tikai pēc pieslēgšanās; trīs jauni testi |
