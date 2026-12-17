@@ -25,6 +25,14 @@ pie Elīnas vai Annas, kas nodarbojas ar krāsošanu un sieviešu griezumiem.”
 
 **Rezultāts:** izlabota 3. kļūda (skat. zemāk).
 
+## 3. posms. Publicēšana (17.12.2026.)
+
+Lapa publicēta Render, dati glabājas Neon. Pēc servera pārstartēšanas pieraksts saglabājās.
+
+**Uzvedne:** „pievienoju screenshotun no telefona. var redzēt, ka lauks "datums" bīdās virsū laukam "meistars"”
+
+**Rezultāts:** izlabota 4. kļūda (skat. zemāk).
+
 ## MI kļūdas
 
 | Nr. | Kas bija nepareizi | Kā pamanīja | Kā izlaboja |
@@ -32,3 +40,4 @@ pie Elīnas vai Annas, kas nodarbojas ar krāsošanu un sieviešu griezumiem.”
 | 1 | Tests gaidīja tieši 18 pierakstus, bet pārējie testi pa to laiku pievienoja savus (22) | Aģents palaida testus, un viens neizdevās | Tests tagad skaita tikai sākuma datu dienas |
 | 2 | Sarakstā bija nepareiza latviešu valoda: „Laura pie meistara Anna” | Aģents apskatīja lapas ekrānattēlu | Teksts mainīts uz „Klients: Laura, meistars: Anna” |
 | 3 | Vīriešu matu griešanu varēja pieteikt pie Annas vai Elīnas, kas to nedara | Pats izmēģināju lapu un izveidoju šādu pierakstu | Jauna tabula `meistaru_pakalpojumi`, pārbaude serverī, meistaru atlase formā un divi testi |
+| 4 | iPhone Safari datuma lauks bīdījās virsū laukam „Meistars” | Pats atvēru publicēto lapu telefonā (aģents bija pārbaudījis tikai ar Edge) | CSS: atļauts mazāks lauka platums, telefonā datums ir savā rindā |

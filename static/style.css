@@ -57,6 +57,7 @@ label { display: block; margin-bottom: 12px; font-weight: 600; }
 input, select {
   display: block;
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   margin-top: 4px;
   padding: 8px 10px;
@@ -94,7 +95,7 @@ button.bistama:hover { color: #fff; background: var(--kluda); }
   gap: 12px;
   margin-bottom: 16px;
 }
-.atlase label { margin: 0; }
+.atlase label { margin: 0; min-width: 0; }
 .atlase a { align-self: center; }
 
 /* Brīvie laiki: pogas, kas patiesībā ir radio lauki */
@@ -154,3 +155,11 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .zinojums { padding: 12px 14px; background: var(--karte); border: 1px solid var(--robeza); border-radius: 8px; }
 .zinojums.kluda { color: var(--kluda); border-color: var(--kluda); font-weight: 600; }
 .zinojums.labi { color: var(--labi); border-color: var(--labi); font-weight: 600; }
+
+/* iPhone Safari datuma laukam ir savs minimālais platums, un tas bīdījās virsū blakus laukam. */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+}
+@media (max-width: 480px) {
+  .atlase label:first-child { grid-column: 1 / -1; }
+}
