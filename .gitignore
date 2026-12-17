@@ -1,0 +1,7 @@
+# Datubāzes adrese ar paroli. To nekad neliek Git!
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
