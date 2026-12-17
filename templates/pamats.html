@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block nosaukums %}Pieraksti{% endblock %} – Frizētava „Šķēres”</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="zimols" href="{{ url_for('saraksts') }}">Frizētava „Šķēres”</a>
+    <nav>
+      <a href="{{ url_for('saraksts') }}">Pieraksti</a>
+      <a href="{{ url_for('pakalpojumi') }}">Pakalpojumi</a>
+      <a class="poga" href="{{ url_for('pieteikties') }}">Pieteikties</a>
+    </nav>
+  </header>
+  <main>
+    {% block saturs %}{% endblock %}
+  </main>
+  <footer>Mācību darbs. Visi dati ir izdomāti.</footer>
+</body>
+</html>

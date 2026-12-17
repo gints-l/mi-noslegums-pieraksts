@@ -1,0 +1,7 @@
+{% extends "pamats.html" %}
+{% block nosaukums %}Kļūda{% endblock %}
+{% block saturs %}
+<h1>Neizdevās</h1>
+<p class="zinojums kluda" role="alert">{{ teksts }}</p>
+<p><a href="{{ url_for('saraksts') }}">Uz pierakstu sarakstu</a></p>
+{% endblock %}

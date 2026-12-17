@@ -1,0 +1,30 @@
+{% extends "pamats.html" %}
+{% block nosaukums %}Pakalpojumi{% endblock %}
+{% block saturs %}
+<h1>Pakalpojumi un meistari</h1>
+
+<section class="karte">
+  <h2>Pakalpojumi</h2>
+  <table>
+    <thead><tr><th>Pakalpojums</th><th class="sk">Ilgums</th><th class="sk">Cena</th></tr></thead>
+    <tbody>
+      {% for p in pakalpojumi %}
+      <tr><td>{{ p.nosaukums }}</td><td class="sk">{{ p.ilgums_min }} min</td><td class="sk">{{ p.cena_centi|eur }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="karte">
+  <h2>Meistari</h2>
+  <p>Strādājam no pirmdienas līdz sestdienai.</p>
+  <table>
+    <thead><tr><th>Meistars</th><th>Specializācija</th><th class="sk">Darba laiks</th></tr></thead>
+    <tbody>
+      {% for m in meistari %}
+      <tr><td>{{ m.vards }}</td><td>{{ m.specializacija }}</td><td class="sk">{{ m.darba_sakums|laiks }}–{{ m.darba_beigas|laiks }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

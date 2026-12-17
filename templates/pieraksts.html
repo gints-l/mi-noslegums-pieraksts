@@ -1,0 +1,26 @@
+{% extends "pamats.html" %}
+{% block nosaukums %}Pieraksts Nr. {{ p.id }}{% endblock %}
+{% block saturs %}
+<h1>Pieraksts Nr. {{ p.id }}</h1>
+
+{% if jauns and p.statuss == 'aktīvs' %}<p class="zinojums labi" role="status">Pieraksts ir saglabāts.</p>{% endif %}
+{% if kluda %}<p class="zinojums kluda" role="alert">{{ kluda }}</p>{% endif %}
+
+<section class="karte">
+  <dl>
+    <dt>Klients</dt><dd>{{ p.klients }}</dd>
+    <dt>Pakalpojums</dt><dd>{{ p.pakalpojums }}</dd>
+    <dt>Meistars</dt><dd>{{ p.meistars }}</dd>
+    <dt>Diena</dt><dd>{{ p.sakums|diena }}</dd>
+    <dt>Laiks</dt><dd>{{ p.sakums|laiks }}–{{ p.beigas|laiks }}</dd>
+    <dt>Cena</dt><dd>{{ p.cena_centi|eur }}</dd>
+    <dt>Statuss</dt><dd>{{ p.statuss }}</dd>
+  </dl>
+  {% if var_atcelt %}
+  <form method="post" action="{{ url_for('atcelt', pieraksta_id=p.id) }}">
+    <button class="bistama">Atcelt pierakstu</button>
+  </form>
+  {% endif %}
+</section>
+<p><a href="{{ url_for('saraksts') }}">Uz pierakstu sarakstu</a></p>
+{% endblock %}

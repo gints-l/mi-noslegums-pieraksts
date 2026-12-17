@@ -1,0 +1,53 @@
+{% extends "pamats.html" %}
+{% block nosaukums %}Pieteikties{% endblock %}
+{% block saturs %}
+<h1>Pieteikties</h1>
+
+{% if kluda %}<p class="zinojums kluda" role="alert">{{ kluda }}</p>{% endif %}
+
+<form class="karte" method="get" action="{{ url_for('pieteikties') }}">
+  <h2>1. Ko, pie kā un kad?</h2>
+  <label>Pakalpojums
+    <select name="pakalpojums" required>
+      <option value="">Izvēlies</option>
+      {% for p in pakalpojumi %}
+      <option value="{{ p.id }}" {% if p.id|string == ievade.get('pakalpojums') %}selected{% endif %}>{{ p.nosaukums }} ({{ p.ilgums_min }} min, {{ p.cena_centi|eur }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Meistars
+    <select name="meistars" required>
+      <option value="">Izvēlies</option>
+      {% for m in meistari %}
+      <option value="{{ m.id }}" {% if m.id|string == ievade.get('meistars') %}selected{% endif %}>{{ m.vards }} ({{ m.specializacija|lower }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Datums
+    <input type="date" name="datums" required min="{{ pirma_diena }}" max="{{ pedeja_diena }}" value="{{ ievade.get('datums', '') }}">
+  </label>
+  <button>Rādīt brīvos laikus</button>
+</form>
+
+{% if laiki %}
+<form class="karte" method="post" action="{{ url_for('pieteikties') }}">
+  <h2>2. Izvēlies laiku: {{ diena|diena }}</h2>
+  <input type="hidden" name="pakalpojums" value="{{ ievade.get('pakalpojums') }}">
+  <input type="hidden" name="meistars" value="{{ ievade.get('meistars') }}">
+  <input type="hidden" name="datums" value="{{ diena }}">
+  <fieldset class="laiki">
+    <legend>Brīvie laiki</legend>
+    {% for l in laiki %}
+    <label><input type="radio" name="laiks" value="{{ l|laiks }}" required {% if l|laiks == ievade.get('laiks') %}checked{% endif %}><span>{{ l|laiks }}</span></label>
+    {% endfor %}
+  </fieldset>
+  <label>Vārds
+    <input name="klients" required minlength="2" maxlength="40" autocomplete="off" value="{{ ievade.get('klients', '') }}">
+  </label>
+  <p class="piezime">Raksti izdomātu vārdu: šo lapu var atvērt jebkurš.</p>
+  <button>Saglabāt pierakstu</button>
+</form>
+{% elif laiki is not none %}
+<p class="zinojums">Šajā dienā brīvu laiku nav. Izvēlies citu dienu vai meistaru.</p>
+{% endif %}
+{% endblock %}

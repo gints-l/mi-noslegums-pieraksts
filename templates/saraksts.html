@@ -1,0 +1,56 @@
+{% extends "pamats.html" %}
+{% block saturs %}
+<h1>Pieraksti</h1>
+
+<form class="atlase" method="get">
+  <label>Datums <input type="date" name="datums" value="{{ diena or '' }}"></label>
+  <label>Meistars
+    <select name="meistars">
+      <option value="">Visi</option>
+      {% for m in meistari %}
+      <option value="{{ m.id }}" {% if m.id == meistars %}selected{% endif %}>{{ m.vards }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Klients vai pakalpojums <input type="search" name="meklet" value="{{ meklet }}" maxlength="60"></label>
+  <button>Atlasīt</button>
+  <a href="{{ url_for('saraksts') }}">Notīrīt</a>
+</form>
+
+{% if kluda %}<p class="zinojums kluda" role="alert">{{ kluda }}</p>{% endif %}
+
+{% if noslodze and not kluda %}
+<section class="karte">
+  <h2>Noslodze: {{ diena|diena }}</h2>
+  <p>Aktīvi pieraksti kopā: <strong>{{ noslodze|sum(attribute='pieraksti') }}</strong></p>
+  <table>
+    <thead><tr><th>Meistars</th><th class="sk">Pieraksti</th><th class="sk">Aizņemts</th></tr></thead>
+    <tbody>
+      {% for n in noslodze %}
+      <tr><td>{{ n.meistars }}</td><td class="sk">{{ n.pieraksti }}</td><td class="sk">{{ n.aiznemts_min }} min</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% set ns = namespace(diena=None) %}
+{% for p in pieraksti %}
+  {% if p.sakums.date() != ns.diena %}
+    {% if ns.diena %}</ul>{% endif %}
+    {% set ns.diena = p.sakums.date() %}
+    <h2>{{ ns.diena|diena }}</h2>
+    <ul class="pieraksti">
+  {% endif %}
+  <li>
+    <a href="{{ url_for('viens_pieraksts', pieraksta_id=p.id) }}" class="{{ 'atcelts' if p.statuss == 'atcelts' }}">
+      <span class="laiks">{{ p.sakums|laiks }}–{{ p.beigas|laiks }}</span>
+      <span class="kas"><strong>{{ p.pakalpojums }}</strong><br>Klients: {{ p.klients }}, meistars: {{ p.meistars }}</span>
+      {% if p.statuss == 'atcelts' %}<span class="birka">atcelts</span>{% endif %}
+    </a>
+  </li>
+  {% if loop.last %}</ul>{% endif %}
+{% else %}
+  {% if not kluda %}<p class="zinojums">Nav atrasts neviens pieraksts.</p>{% endif %}
+{% endfor %}
+{% endblock %}
