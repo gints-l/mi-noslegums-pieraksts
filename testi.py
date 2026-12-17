@@ -104,6 +104,18 @@ class Testi(unittest.TestCase):
         self.noraidits("pieraksta laiku", laiks="")
         self.noraidits("Izvēlies meistaru", meistars="999")
 
+    def test_meistars_dara_tikai_savus_pakalpojumus(self):
+        viriesu = dati.pakalpojumi("vīriešu")[0]
+        self.noraidits("Anna neveic pakalpojumu", pakalpojums=viriesu["id"])
+        martins = next(m for m in dati.meistari() if m["vards"] == "Mārtiņš")
+        atb = self.pieteikt(pakalpojums=viriesu["id"], meistars=martins["id"])
+        self.assertEqual(atb.status_code, 302)
+
+    def test_sakuma_pieraksti_atbilst_prasmem(self):
+        pari = {(m, p["nosaukums"]) for p in dati.pakalpojumi() for m in p["meistari"]}
+        for p in dati.pierakstu_saraksts():
+            self.assertIn((p["meistars"], p["pakalpojums"]), pari)
+
     def test_svetdiena(self):
         d = dati.tagad().date() + timedelta(days=7)
         while d.weekday() != dati.SVETDIENA:

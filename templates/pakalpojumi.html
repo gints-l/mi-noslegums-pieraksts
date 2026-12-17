@@ -6,10 +6,10 @@
 <section class="karte">
   <h2>Pakalpojumi</h2>
   <table>
-    <thead><tr><th>Pakalpojums</th><th class="sk">Ilgums</th><th class="sk">Cena</th></tr></thead>
+    <thead><tr><th>Pakalpojums</th><th>Meistari</th><th class="sk">Ilgums</th><th class="sk">Cena</th></tr></thead>
     <tbody>
       {% for p in pakalpojumi %}
-      <tr><td>{{ p.nosaukums }}</td><td class="sk">{{ p.ilgums_min }} min</td><td class="sk">{{ p.cena_centi|eur }}</td></tr>
+      <tr><td>{{ p.nosaukums }}</td><td>{{ p.meistari|join(', ') }}</td><td class="sk">{{ p.ilgums_min }} min</td><td class="sk">{{ p.cena_centi|eur }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -94,19 +94,39 @@ def atrast_pakalpojumu(id_teksts):
     return _atrast(pakalpojumi(), id_teksts, "Izvēlies pakalpojumu no saraksta.")
 
 
+def parbaudit_prasmi(meistars, pakalpojums):
+    """Meistars drīkst veikt tikai savus pakalpojumus (tabula meistaru_pakalpojumi)."""
+    if meistars["id"] not in pakalpojums["meistaru_id"]:
+        raise DatuKluda(f"{meistars['vards']} neveic pakalpojumu „{pakalpojums['nosaukums']}”. "
+                        f"To veic: {', '.join(pakalpojums['meistari'])}.")
+
+
 # ---------- Datu lasīšana ----------
 
 def meistari():
     with savienojums() as db:
-        return db.execute("SELECT * FROM meistari ORDER BY vards").fetchall()
+        return db.execute(
+            "SELECT m.*, ARRAY(SELECT pakalpojuma_id FROM meistaru_pakalpojumi "
+            "                  WHERE meistara_id = m.id) AS pakalpojumu_id "
+            "FROM meistari m ORDER BY m.vards"
+        ).fetchall()
 
 
 def pakalpojumi(meklet=""):
-    """Visi pakalpojumi vai tie, kuru nosaukumā ir meklētais teksts."""
+    """Visi pakalpojumi vai tie, kuru nosaukumā ir meklētais teksts, un kas tos veic."""
     with savienojums() as db:
         return db.execute(
-            "SELECT * FROM pakalpojumi WHERE strpos(lower(nosaukums), lower(%s)) > 0 "
-            "ORDER BY nosaukums", (meklet.strip(),)
+            """
+            SELECT p.*,
+                   coalesce(array_agg(m.id ORDER BY m.vards) FILTER (WHERE m.id IS NOT NULL), '{}') AS meistaru_id,
+                   coalesce(array_agg(m.vards ORDER BY m.vards) FILTER (WHERE m.id IS NOT NULL), '{}') AS meistari
+            FROM pakalpojumi p
+            LEFT JOIN meistaru_pakalpojumi mp ON mp.pakalpojuma_id = p.id
+            LEFT JOIN meistari m ON m.id = mp.meistara_id
+            WHERE strpos(lower(p.nosaukums), lower(%s)) > 0
+            GROUP BY p.id
+            ORDER BY p.nosaukums
+            """, (meklet.strip(),)
         ).fetchall()
 
 
@@ -190,6 +210,7 @@ def izveidot_pierakstu(meistars_id, pakalpojums_id, datums, laiks, klients):
     """Pārbauda visu ievadi un tikai tad saglabā. Atgriež jaunā pieraksta numuru."""
     meistars = atrast_meistaru(meistars_id)
     pakalpojums = atrast_pakalpojumu(pakalpojums_id)
+    parbaudit_prasmi(meistars, pakalpojums)
     diena = parbaudit_datumu(datums)
     parbaudit_pieraksta_dienu(diena)
     laiks = parbaudit_laiku(laiks)

@@ -1,4 +1,4 @@
-"""Vienreiz izveido tabulas un sākuma datus. Esošus datus nekad nepārraksta.
+"""Izveido trūkstošās tabulas un to sākuma datus. Esošus datus nekad nepārraksta.
 
 Lietošana: python izveidot_db.py
 """
@@ -8,19 +8,29 @@ import dati
 
 MAPE = Path(__file__).resolve().parent
 
+# Ja tabulas nav, izpilda tai norādītos failus.
+SOLI = [
+    ("meistari", ["shema.sql", "sakuma_dati.sql"]),
+    ("meistaru_pakalpojumi", ["meistaru_pakalpojumi.sql"]),
+]
+
 
 def izveidot():
-    """Atgriež True, ja tabulas izveidoja, un False, ja tās jau bija."""
+    """Atgriež izpildīto failu sarakstu. Tas ir tukšs, ja viss jau bija."""
+    izpilditi = []
     with dati.savienojums() as db:
-        if db.execute("SELECT to_regclass('meistari') AS t").fetchone()["t"]:
-            return False
-        for fails in ("shema.sql", "sakuma_dati.sql"):
-            db.execute((MAPE / fails).read_text(encoding="utf-8"))
-    return True
+        for tabula, faili in SOLI:
+            if db.execute("SELECT to_regclass(%s) AS t", (tabula,)).fetchone()["t"]:
+                continue
+            for fails in faili:
+                db.execute((MAPE / fails).read_text(encoding="utf-8"))
+                izpilditi.append(fails)
+    return izpilditi
 
 
 if __name__ == "__main__":
-    if izveidot():
-        print("Gatavs: tabulas un sākuma dati ir izveidoti.")
+    izpilditi = izveidot()
+    if izpilditi:
+        print("Gatavs. Izpildīts:", ", ".join(izpilditi))
     else:
-        print("Tabulas jau ir. Nekas netika mainīts.")
+        print("Visas tabulas jau ir. Nekas netika mainīts.")

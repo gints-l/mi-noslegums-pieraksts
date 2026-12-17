@@ -50,7 +50,8 @@ Testi izmanto atsevišķu pagaidu shēmu, tāpēc īstos pierakstus nemaina.
 | `dati.py` | SQL vaicājumi, brīvo laiku aprēķins un ievades pārbaude |
 | `shema.sql` | Tabulas un aizsardzība pret dubultu rezervāciju |
 | `sakuma_dati.sql` | Izdomāti sākuma dati |
-| `izveidot_db.py` | Vienreiz izveido tabulas un ieraksta sākuma datus |
+| `meistaru_pakalpojumi.sql` | Kurš meistars kuru pakalpojumu veic |
+| `izveidot_db.py` | Izveido trūkstošās tabulas un ieraksta sākuma datus |
 | `templates/`, `static/` | Lapu HTML un izskats |
 | `testi.py` | Automātiskie testi |
 | `uzvednes.md` | Uzvedņu žurnāls |

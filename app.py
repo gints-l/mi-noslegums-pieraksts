@@ -106,6 +106,7 @@ def radit_formu(ievade, kluda=None):
         try:
             pakalpojums = dati.atrast_pakalpojumu(ievade.get("pakalpojums"))
             meistars = dati.atrast_meistaru(ievade.get("meistars"))
+            dati.parbaudit_prasmi(meistars, pakalpojums)
             diena = dati.parbaudit_datumu(ievade["datums"])
             dati.parbaudit_pieraksta_dienu(diena)
             laiki = dati.brivie_laiki(meistars, diena, pakalpojums["ilgums_min"])

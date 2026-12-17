@@ -19,7 +19,7 @@
     <select name="meistars" required>
       <option value="">Izvēlies</option>
       {% for m in meistari %}
-      <option value="{{ m.id }}" {% if m.id|string == ievade.get('meistars') %}selected{% endif %}>{{ m.vards }} ({{ m.specializacija|lower }})</option>
+      <option value="{{ m.id }}" data-pakalpojumi="{{ m.pakalpojumu_id|join(' ') }}" {% if m.id|string == ievade.get('meistars') %}selected{% endif %}>{{ m.vards }} ({{ m.specializacija|lower }})</option>
       {% endfor %}
     </select>
   </label>
@@ -50,4 +50,5 @@
 {% elif laiki is not none %}
 <p class="zinojums">Šajā dienā brīvu laiku nav. Izvēlies citu dienu vai meistaru.</p>
 {% endif %}
+<script src="{{ url_for('static', filename='forma.js') }}"></script>
 {% endblock %}
