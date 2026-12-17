@@ -34,6 +34,19 @@ Vajadzīgs Python 3.11 vai jaunāks un PostgreSQL datubāze, piemēram, bezmaksa
    .venv\Scripts\python.exe app.py
    ```
 
+## Publicēšana (Render)
+
+| Lauks | Vērtība |
+|---|---|
+| Language | Python 3 |
+| Region | Frankfurt |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `python serveris.py` |
+| Environment Variable | `DATABASE_URL` = datubāzes adrese |
+
+Bezmaksas serveris aizmieg pēc 15 minūtēm bez apmeklējumiem un mostas apmēram minūti.
+Dati glabājas Neon, tāpēc pēc pārstartēšanas tie nepazūd.
+
 ## Testi
 
 ```powershell
@@ -47,6 +60,7 @@ Testi izmanto atsevišķu pagaidu shēmu, tāpēc īstos pierakstus nemaina.
 | Fails | Ko dara |
 |---|---|
 | `app.py` | Lapas adreses: saņem pieprasījumu un parāda lapu |
+| `serveris.py` | Palaiž lapu internetā |
 | `dati.py` | SQL vaicājumi, brīvo laiku aprēķins un ievades pārbaude |
 | `shema.sql` | Tabulas un aizsardzība pret dubultu rezervāciju |
 | `sakuma_dati.sql` | Izdomāti sākuma dati |
