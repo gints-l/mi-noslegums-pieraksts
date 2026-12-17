@@ -33,6 +33,20 @@ Lapa publicēta Render, dati glabājas Neon. Pēc servera pārstartēšanas pier
 
 **Rezultāts:** izlabota 4. kļūda (skat. zemāk).
 
+## 4. posms. MCP serveris (17.12.2026.)
+
+Aģents izveidoja trīs rīkus pēc T1 tabulas. Savienotāju Claude pievienoju un piecus jautājumus uzdevu pats.
+
+**Uzvedne:** „MCP strādā. pārbaudi docs\\ekranuznemumi, vai visas piecas atbildes sakrita ar lapu”
+
+**Rezultāts:** visas piecas atbildes sakrīt. Pēc jauna pieraksta lapā Claude vairs nerādīja laikus 9:00 un 9:30.
+
+## 5. posms. Apraksti (17.12.2026.)
+
+**Uzvedne:** „turpinām”
+
+**Rezultāts:** tehniskais apraksts un lietotāja pamācība mapē `docs`.
+
 ## MI kļūdas
 
 | Nr. | Kas bija nepareizi | Kā pamanīja | Kā izlaboja |

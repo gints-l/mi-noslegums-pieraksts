@@ -5,6 +5,10 @@ Divi klienti nevar rezervēt vienu un to pašu laiku. Visi dati ir izdomāti.
 
 Izmantots: Python, Flask un PostgreSQL (Neon).
 
+- Lapa: https://frizetava-pieraksti.onrender.com
+- [Tehniskais apraksts](docs/TEHNISKAIS_APRAKSTS.md)
+- [Lietotāja pamācība](docs/LIETOTAJA_PAMACIBA.md)
+
 ## Palaišana savā datorā (Windows PowerShell)
 
 Vajadzīgs Python 3.11 vai jaunāks un PostgreSQL datubāze, piemēram, bezmaksas [Neon](https://neon.com).
