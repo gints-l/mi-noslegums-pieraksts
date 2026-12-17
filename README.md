@@ -8,6 +8,7 @@ Izmantots: Python, Flask un PostgreSQL (Neon).
 - Lapa: https://frizetava-pieraksti.onrender.com
 - [Tehniskais apraksts](docs/TEHNISKAIS_APRAKSTS.md)
 - [Lietotāja pamācība](docs/LIETOTAJA_PAMACIBA.md)
+- [Prezentācija](docs/PREZENTACIJA.pptx)
 
 ## Palaišana savā datorā (Windows PowerShell)
 

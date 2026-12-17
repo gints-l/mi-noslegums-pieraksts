@@ -57,6 +57,21 @@ bet lai tos rāda frizieru skatā.”
 
 **Rezultāts:** atceltos pierakstus sarakstā redz tikai frizieri; pievienots tests.
 
+## 6. posms. Noslēgums (17.12.2026.)
+
+**Uzvedne:** „pie pieteikšanās klients norāda epastu. uz epastu tiek nosūtīta info ar pieteikšanos un arī
+pieraksta atcelšanas links. + dienu pirms pieraksta klientam tiek nosūtīta atgādinājuma ziņa epastā”
+
+**Rezultāts:** aģents izvērtēja sarežģītību. Nolēmu šajā darbā to neiekļaut un aprakstīt kā nākamo attīstības soli.
+
+**Uzvedne:** „jā” (aģenta piedāvātajam 10 slaidu plānam PowerPoint formātā)
+
+**Rezultāts:** prezentācija `docs/PREZENTACIJA.pptx`. Nolēmu to publicēt bez runātāja piezīmēm.
+
+**Uzvedne:** „vēl pamanīju telefonā, ka ilgums (piemēram 30min) ir ļoti tuvu cenai (piemēram 15Eur). šo vajadžetu novērst”
+
+**Rezultāts:** izlabota 6. kļūda (skat. zemāk).
+
 ## MI kļūdas
 
 | Nr. | Kas bija nepareizi | Kā pamanīja | Kā izlaboja |
@@ -66,3 +81,4 @@ bet lai tos rāda frizieru skatā.”
 | 3 | Vīriešu matu griešanu varēja pieteikt pie Annas vai Elīnas, kas to nedara | Pats izmēģināju lapu un izveidoju šādu pierakstu | Jauna tabula `meistaru_pakalpojumi`, pārbaude serverī, meistaru atlase formā un divi testi |
 | 4 | iPhone Safari datuma lauks bīdījās virsū laukam „Meistars” | Pats atvēru publicēto lapu telefonā (aģents bija pārbaudījis tikai ar Edge) | CSS: atļauts mazāks lauka platums, telefonā datums ir savā rindā |
 | 5 | Publiskajā lapā jebkurš redzēja klientu vārdus un varēja atcelt svešu pierakstu | Pats, pārdomājot datu drošību | Frizieru parole: vārdus un atcelšanu serveris atļauj tikai pēc pieslēgšanās; trīs jauni testi |
+| 6 | Telefonā pakalpojuma ilgums un cena saplūda: „30 min15,00 €” | Pats atvēru pakalpojumu lapu telefonā | CSS: atstarpe starp kolonnām, ļoti šaurā ekrānā mazāki burti |
