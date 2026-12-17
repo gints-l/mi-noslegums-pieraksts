@@ -1,0 +1,56 @@
+# Pieraksts pie frizētavas meistara
+
+Tīmekļa lietotne, kurā klients redz brīvos laikus un piesakās pie meistara.
+Divi klienti nevar rezervēt vienu un to pašu laiku. Visi dati ir izdomāti.
+
+Izmantots: Python, Flask un PostgreSQL (Neon).
+
+## Palaišana savā datorā (Windows PowerShell)
+
+Vajadzīgs Python 3.11 vai jaunāks un PostgreSQL datubāze, piemēram, bezmaksas [Neon](https://neon.com).
+
+1. Izveido vidi un uzstādi bibliotēkas:
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+2. Nokopē `.env.example` ar nosaukumu `.env` un ieraksti tajā savu datubāzes adresi:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Vienreiz izveido tabulas un sākuma datus:
+
+   ```powershell
+   .venv\Scripts\python.exe izveidot_db.py
+   ```
+
+4. Palaid lapu un atver http://127.0.0.1:5000:
+
+   ```powershell
+   .venv\Scripts\python.exe app.py
+   ```
+
+## Testi
+
+```powershell
+.venv\Scripts\python.exe testi.py
+```
+
+Testi izmanto atsevišķu pagaidu shēmu, tāpēc īstos pierakstus nemaina.
+
+## Faili
+
+| Fails | Ko dara |
+|---|---|
+| `app.py` | Lapas adreses: saņem pieprasījumu un parāda lapu |
+| `dati.py` | SQL vaicājumi, brīvo laiku aprēķins un ievades pārbaude |
+| `shema.sql` | Tabulas un aizsardzība pret dubultu rezervāciju |
+| `sakuma_dati.sql` | Izdomāti sākuma dati |
+| `izveidot_db.py` | Vienreiz izveido tabulas un ieraksta sākuma datus |
+| `templates/`, `static/` | Lapu HTML un izskats |
+| `testi.py` | Automātiskie testi |
+| `uzvednes.md` | Uzvedņu žurnāls |
