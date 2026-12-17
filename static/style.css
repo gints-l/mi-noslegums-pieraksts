@@ -131,7 +131,7 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: 8px 8px 8px 0; text-align: left; border-bottom: 1px solid var(--robeza); }
 tbody tr:last-child td { border-bottom: 0; }
 th { color: var(--pelecs); font-size: 0.9rem; }
-.sk { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sk { padding-left: 12px; padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .pieraksti { margin: 0; padding: 0; list-style: none; }
 .pieraksti a {
@@ -166,4 +166,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 }
 @media (max-width: 480px) {
   .atlase label:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 359px) {
+  .karte { padding: 12px; }
+  table { font-size: 0.8rem; }
 }
