@@ -1,6 +1,6 @@
 """Darbs ar datiem: visi SQL vaicājumi un pieraksta noteikumi.
 
-Šo failu izmanto lapa (app.py), un to pašu izmantos MCP serveris.
+Šo failu izmanto lapa (app.py), un to pašu izmanto MCP serveris (mcp_serveris.py).
 Tāpēc lapa un Claude vienmēr atbild pēc vieniem un tiem pašiem datiem.
 """
 import os

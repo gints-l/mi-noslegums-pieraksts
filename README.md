@@ -47,6 +47,18 @@ Vajadzīgs Python 3.11 vai jaunāks un PostgreSQL datubāze, piemēram, bezmaksa
 Bezmaksas serveris aizmieg pēc 15 minūtēm bez apmeklējumiem un mostas apmēram minūti.
 Dati glabājas Neon, tāpēc pēc pārstartēšanas tie nepazūd.
 
+## MCP serveris
+
+Adrese: https://frizetava-pieraksti.onrender.com/mcp (bez pieteikšanās, rīki datus tikai lasa).
+
+| Rīks | Ko atgriež |
+|---|---|
+| `brivie_laiki` | Brīvie laiki dienā, arī pēc meistara un pakalpojuma |
+| `meklet_pakalpojumus` | Pakalpojumi ar cenu, ilgumu un meistariem |
+| `dienas_noslodze` | Pierakstu skaits un aizņemtais laiks katram meistaram |
+
+Lai to palaistu savā datorā, lieto `python serveris.py`; adrese ir http://127.0.0.1:8000/mcp.
+
 ## Testi
 
 ```powershell
@@ -60,7 +72,9 @@ Testi izmanto atsevišķu pagaidu shēmu, tāpēc īstos pierakstus nemaina.
 | Fails | Ko dara |
 |---|---|
 | `app.py` | Lapas adreses: saņem pieprasījumu un parāda lapu |
-| `serveris.py` | Palaiž lapu internetā |
+| `mcp_serveris.py` | Trīs MCP rīki, ar kuriem Claude nolasa datus |
+| `formats.py` | Cenu un datumu pieraksts latviski |
+| `serveris.py` | Palaiž lapu un MCP serveri internetā |
 | `dati.py` | SQL vaicājumi, brīvo laiku aprēķins un ievades pārbaude |
 | `shema.sql` | Tabulas un aizsardzība pret dubultu rezervāciju |
 | `sakuma_dati.sql` | Izdomāti sākuma dati |

@@ -3,6 +3,7 @@
 Testi strādā atsevišķā pagaidu shēmā un beigās to izdzēš,
 tāpēc īstie pieraksti netiek mainīti.
 """
+import asyncio
 import unittest
 import uuid
 from datetime import time, timedelta
@@ -12,6 +13,7 @@ from psycopg import sql
 
 import dati
 import izveidot_db
+import mcp_serveris as riki
 from app import app
 
 SHEMA = "tests_" + uuid.uuid4().hex[:8]
@@ -143,6 +145,44 @@ class Testi(unittest.TestCase):
     def test_vards_nav_html(self):
         atb = self.pieteikt(datums=diena_pec(38).isoformat(), klients="<b>Anna</b>")
         self.assertIn("&lt;b&gt;", self.c.get(atb.location).get_data(as_text=True))
+
+    # ---------- MCP rīki ----------
+
+    def test_mcp_riki_tikai_lasa(self):
+        saraksts = asyncio.run(riki.mcp.list_tools())
+        self.assertEqual({r.name for r in saraksts},
+                         {"brivie_laiki", "meklet_pakalpojumus", "dienas_noslodze"})
+        for r in saraksts:
+            self.assertIn("Lieto, kad", r.description)
+            self.assertTrue(r.annotations.model_dump(by_alias=True)["readOnlyHint"])
+
+    def test_mcp_brivie_laiki_sakrit_ar_lapu(self):
+        d = diena_pec(42)
+        self.pieteikt(datums=d.isoformat())
+        atb = riki.brivie_laiki(d.isoformat(), "anna", "sieviešu")
+        laiki = atb["meistari"][0]["brivie_laiki"]
+        self.assertNotIn("10:00", laiki)
+        lapa = self.c.get(f"/pieteikties?meistars={self.anna['id']}&pakalpojums={self.griesana['id']}"
+                          f"&datums={d}").get_data(as_text=True)
+        self.assertEqual(lapa.count('type="radio"'), len(laiki))
+        for t in laiki:
+            self.assertIn(f'value="{t}"', lapa)
+
+    def test_mcp_nav_atrasts(self):
+        d = diena_pec(43).isoformat()
+        for atb in (riki.meklet_pakalpojumus("manikīrs"), riki.brivie_laiki(d, "Zigmunds"),
+                    riki.brivie_laiki(d, "Anna", "krāsošana"), riki.brivie_laiki("rīt"),
+                    riki.dienas_noslodze("2020-01-06")):
+            self.assertFalse(atb["atrasts"])
+            self.assertTrue(atb["zinojums"])
+
+    def test_mcp_noslodze_un_cena(self):
+        d = diena_pec(45).isoformat()
+        self.pieteikt(datums=d)
+        atb = riki.dienas_noslodze(d)
+        self.assertEqual((atb["pieraksti_kopa"], atb["noslogotakie"]), (1, ["Anna"]))
+        self.assertNotIn("Tests", str(atb))  # klientu vārdus neatdod
+        self.assertEqual(riki.meklet_pakalpojumus("sieviešu")["pakalpojumi"][0]["cena"], "35,00 €")
 
 
 if __name__ == "__main__":

@@ -5,28 +5,14 @@ import psycopg
 from flask import Flask, redirect, render_template, request, url_for
 
 import dati
+import formats
 
 app = Flask(__name__)
 
-NEDELAS_DIENAS = ["pirmdiena", "otrdiena", "trešdiena", "ceturtdiena",
-                  "piektdiena", "sestdiena", "svētdiena"]
-
-
-# ---------- Formatēšana lapās ----------
-
-@app.template_filter("eur")
-def eur(centi):
-    return f"{centi / 100:.2f} €".replace(".", ",")
-
-
-@app.template_filter("diena")
-def diena_vardiem(d):
-    return f"{NEDELAS_DIENAS[d.weekday()]}, {d:%d.%m.%Y}."
-
-
-@app.template_filter("laiks")
-def laiks(t):
-    return f"{t:%H:%M}"
+# Lapās lieto šādi: {{ p.cena_centi|eur }}
+app.add_template_filter(formats.eur, "eur")
+app.add_template_filter(formats.diena_vardiem, "diena")
+app.add_template_filter(formats.laiks, "laiks")
 
 
 # ---------- Skati ----------

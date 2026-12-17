@@ -4,3 +4,4 @@ python-dotenv>=1.0
 tzdata
 uvicorn>=0.30
 a2wsgi>=1.10
+mcp>=2.3,<3
