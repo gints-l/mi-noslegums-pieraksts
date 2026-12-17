@@ -29,13 +29,13 @@ Pieteikties var no šodienas līdz 60 dienām uz priekšu. Svētdienās frizēta
 
 Ja izvēlēts datums, virs saraksta redzams, cik noslogots tajā dienā ir katrs meistars.
 
-Klientu vārdi sarakstā nav redzami.
+Klientu vārdi un atceltie pieraksti sarakstā nav redzami.
 Ja vēlies savu pierakstu atcelt, sazinies ar frizētavu.
 
 ## Frizieriem: klientu vārdi un atcelšana
 
 1. Nospied **Frizieriem**, ieraksti paroli un nospied **Pieslēgties**.
-2. Tagad pierakstos redzami klientu vārdi, un pēc tiem var arī meklēt.
+2. Tagad redzami klientu vārdi un atceltie pieraksti. Pēc vārda var arī meklēt.
 3. Lai pierakstu atceltu, atver to un nospied **Atcelt pierakstu**. Tas notiek uzreiz, bez papildu jautājuma.
 4. Kad darbs pabeigts, nospied **Iziet**.
 

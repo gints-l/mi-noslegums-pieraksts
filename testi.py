@@ -162,6 +162,14 @@ class Testi(unittest.TestCase):
         # Arī meklēšana neatklāj, ka tāds klients ir.
         self.assertIn("Nav atrasts", self.c.get("/?meklet=Slepenais").get_data(as_text=True))
 
+    def test_atceltos_saraksta_redz_tikai_frizieris(self):
+        d = diena_pec(50).isoformat()
+        adrese = self.pieteikt(datums=d).location.split("?")[0]
+        self.assertIn(adrese, self.c.get(f"/?datums={d}").get_data(as_text=True))
+        self.frizieris.post(adrese + "/atcelt")
+        self.assertNotIn(adrese, self.c.get(f"/?datums={d}").get_data(as_text=True))
+        self.assertIn(adrese, self.frizieris.get(f"/?datums={d}").get_data(as_text=True))
+
     def test_pieslegsanas(self):
         atb = self.c.post("/frizieriem", data={"parole": "nepareiza"})
         self.assertEqual(atb.status_code, 401)

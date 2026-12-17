@@ -143,10 +143,10 @@ def _bez_klienta(p):
     return {**p, "klients": None}
 
 
-def pierakstu_saraksts(diena=None, meistara_id=None, meklet="", ar_klientiem=False):
+def pierakstu_saraksts(diena=None, meistara_id=None, meklet="", frizierim=False):
     """Pieraksti izvēlētajā dienā vai, ja diena nav dota, no šodienas uz priekšu.
 
-    Klientu vārdus atdod un pēc tiem meklē tikai tad, ja ar_klientiem=True.
+    Klientu vārdus, meklēšanu pēc tiem un atceltos pierakstus dod tikai tad, ja frizierim=True.
     """
     no = diena or tagad().date()
     lidz = diena + timedelta(days=1) if diena else None
@@ -156,14 +156,15 @@ def pierakstu_saraksts(diena=None, meistara_id=None, meklet="", ar_klientiem=Fal
             WHERE p.sakums >= %(no)s
               AND (%(lidz)s::date IS NULL OR p.sakums < %(lidz)s::date)
               AND (%(meistars)s::int IS NULL OR p.meistara_id = %(meistars)s::int)
-              AND ((%(ar_klientiem)s AND strpos(lower(p.klients), lower(%(meklet)s)) > 0)
+              AND (%(frizierim)s OR p.statuss = 'aktīvs')
+              AND ((%(frizierim)s AND strpos(lower(p.klients), lower(%(meklet)s)) > 0)
                    OR strpos(lower(pk.nosaukums), lower(%(meklet)s)) > 0)
             ORDER BY p.sakums, m.vards
             """,
             {"no": no, "lidz": lidz, "meistars": meistara_id, "meklet": meklet.strip(),
-             "ar_klientiem": ar_klientiem},
+             "frizierim": frizierim},
         ).fetchall()
-    return rindas if ar_klientiem else [_bez_klienta(p) for p in rindas]
+    return rindas if frizierim else [_bez_klienta(p) for p in rindas]
 
 
 def pieraksts(pieraksta_id, ar_klientu=False):

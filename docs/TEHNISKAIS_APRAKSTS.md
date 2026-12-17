@@ -120,6 +120,7 @@ un esošos datus nemaina.
 
 - Klientu vārdus redz un pierakstus atceļ tikai frizieris, kas pieslēdzies ar paroli.
   Pārējiem serveris vārdus nemaz nenosūta, un meklēšana pēc vārda nedarbojas.
+- Atceltos pierakstus sarakstā redz tikai frizieris.
 - Pēc pieslēgšanās pārlūks saņem parakstītu sīkdatni. Atslēga katrā palaišanas reizē ir jauna,
   tāpēc pēc servera pārstartēšanas jāpieslēdzas vēlreiz.
 - Datubāzes adrese un frizieru parole ir tikai failā `.env` un Render iestatījumos. Failu `.env` Git neņem vērā (`.gitignore`).
@@ -129,7 +130,7 @@ un esošos datus nemaina.
 
 ## Testi
 
-`testi.py` satur 21 testu: lapas, ievades pārbaudi, dubultu rezervāciju, atcelšanu, klientu vārdu aizsardzību un MCP rīkus.
+`testi.py` satur 22 testus: lapas, ievades pārbaudi, dubultu rezervāciju, atcelšanu, klientu vārdu aizsardzību un MCP rīkus.
 Testi strādā pagaidu shēmā un īstos datus nemaina.
 
 MCP servera pārbaudes attēli ir mapē [ekranuznemumi](ekranuznemumi).

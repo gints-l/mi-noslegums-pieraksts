@@ -52,6 +52,11 @@ vajadzētu redzet tikai pašiem frizieriem, ielogojoties ar paroli. pierakstu la
 
 **Rezultāts:** izlabota 5. kļūda (skat. zemāk).
 
+**Uzvedne:** „prasītos vēl pielabot, lai pieraksti skatā klientiem nerāda atceltos pierakstus,
+bet lai tos rāda frizieru skatā.”
+
+**Rezultāts:** atceltos pierakstus sarakstā redz tikai frizieri; pievienots tests.
+
 ## MI kļūdas
 
 | Nr. | Kas bija nepareizi | Kā pamanīja | Kā izlaboja |
